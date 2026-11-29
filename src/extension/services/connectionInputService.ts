@@ -14,6 +14,7 @@ export class ConnectionInputService {
 
 	async prompt(
 		existing?: SavedConnectionProfile,
+		keepPassword = false,
 	): Promise<ConnectionProfileDraft | undefined> {
 		const name = await vscode.window.showInputBox({
 			title: existing ? "Edit Connection" : "Add Connection",
@@ -74,13 +75,13 @@ export class ConnectionInputService {
 			title: "Password",
 			password: true,
 			ignoreFocusOut: true,
-			prompt: existing
+			prompt: keepPassword
 				? "Leave blank to keep the current password."
 				: "Password",
 			validateInput: (value) =>
-				existing || value.length > 0
+				keepPassword || value.length > 0
 					? undefined
-					: "Password is required for new connections.",
+					: "A local password is required.",
 		});
 		if (password === undefined) {
 			return undefined;
@@ -123,7 +124,7 @@ export class ConnectionInputService {
 			amqpUrl,
 			vhost,
 			username,
-			password: password || (existing ? "__KEEP_EXISTING_PASSWORD__" : ""),
+			password,
 			tls,
 			timeoutMs: Number(timeoutValue),
 			rejectUnauthorized,

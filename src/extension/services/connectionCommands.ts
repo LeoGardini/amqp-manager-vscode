@@ -1,10 +1,7 @@
 import * as vscode from "vscode";
 
 import { getExtensionSettings } from "../settings";
-import type {
-	ConnectionProfileDraft,
-	SavedConnectionProfile,
-} from "../types/connection";
+import type { SavedConnectionProfile } from "../types/connection";
 import { ConnectionInputService } from "./connectionInputService";
 import type { ConnectionStore } from "./connectionStore";
 
@@ -39,21 +36,13 @@ export class ConnectionCommands {
 			return undefined;
 		}
 
-		const resolved = await this.store.resolveConnection(target.id);
-		const draft = await this.createInputService().prompt(target);
+		const hasSecret = await this.store.hasSecret(target.id);
+		const draft = await this.createInputService().prompt(target, hasSecret);
 		if (!draft) {
 			return undefined;
 		}
 
-		const nextDraft: ConnectionProfileDraft = {
-			...draft,
-			password:
-				draft.password === "__KEEP_EXISTING_PASSWORD__"
-					? resolved.secret.password
-					: draft.password,
-		};
-
-		const savedProfile = await this.store.saveConnection(nextDraft, target.id);
+		const savedProfile = await this.store.saveConnection(draft, target.id);
 		await this.store.setActiveConnection(savedProfile.id);
 		return savedProfile;
 	}

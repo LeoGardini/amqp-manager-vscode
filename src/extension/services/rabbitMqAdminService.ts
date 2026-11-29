@@ -49,7 +49,7 @@ export class RabbitMqAdminService {
 						: "Management API probe failed.",
 				latencyMs: Date.now() - managementStart,
 			}));
-		const amqpProbe = await probeAmqp(profile, secret.password);
+		const amqpProbe = await probeAmqp(profile, secret);
 
 		return {
 			connectionId: profile.id,

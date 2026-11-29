@@ -10,10 +10,6 @@ export interface SavedConnectionProfile {
 	rejectUnauthorized: boolean;
 }
 
-export interface StoredConnectionProfile extends SavedConnectionProfile {
-	password: string;
-}
-
 export interface ConnectionProfileDraft {
 	name: string;
 	managementUrl: string;
@@ -30,11 +26,16 @@ export interface ConnectionSummary extends SavedConnectionProfile {
 	hasSecret: boolean;
 }
 
+export interface ConnectionSecret {
+	password: string;
+	/** Percent-encoded user info from a previously supplied AMQP URL. */
+	amqpUsername?: string;
+	amqpPassword?: string;
+}
+
 export interface ResolvedConnectionProfile {
 	profile: SavedConnectionProfile;
-	secret: {
-		password: string;
-	};
+	secret: ConnectionSecret;
 }
 
 export interface ExtensionSettings {

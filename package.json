@@ -3,7 +3,7 @@
 	"publisher": "LeoGardini",
 	"displayName": "AMQP Manager for VSCode",
 	"description": "Manage AMQP brokers, queues, exchanges, and bindings",
-	"version": "0.0.1",
+	"version": "0.0.2",
 	"packageManager": "bun@1.3.10",
 	"license": "MIT",
 	"icon": "resources/rabbit.png",
@@ -275,7 +275,7 @@
 					"type": "array",
 					"scope": "resource",
 					"default": [],
-					"description": "AMQP Manager connections saved in the workspace settings file.",
+					"description": "AMQP Manager connection profiles saved without passwords in workspace settings.",
 					"items": {
 						"type": "object",
 						"required": [
@@ -285,7 +285,6 @@
 							"amqpUrl",
 							"vhost",
 							"username",
-							"password",
 							"tls",
 							"timeoutMs",
 							"rejectUnauthorized"
@@ -314,10 +313,6 @@
 							"username": {
 								"type": "string",
 								"description": "Connection username."
-							},
-							"password": {
-								"type": "string",
-								"description": "Connection password stored in plain text in the workspace settings file."
 							},
 							"tls": {
 								"type": "boolean",

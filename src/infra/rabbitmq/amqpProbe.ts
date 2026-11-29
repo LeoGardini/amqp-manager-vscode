@@ -1,7 +1,8 @@
-import { connect } from "amqplib";
+import { connect, credentials } from "amqplib";
 
 import { AppError } from "../../extension/errors";
 import type {
+	ConnectionSecret,
 	HealthProbe,
 	SavedConnectionProfile,
 } from "../../extension/types/connection";
@@ -15,18 +16,28 @@ export class AmqpProbeError extends AppError {
 
 export async function probeAmqp(
 	profile: SavedConnectionProfile,
-	password: string,
+	secret: ConnectionSecret,
 ): Promise<HealthProbe> {
 	const startedAt = Date.now();
 
 	try {
-		const connection = await connect(profile.amqpUrl, {
-			username: profile.username,
-			password,
+		const url = new URL(profile.amqpUrl);
+		if (!url.pathname || url.pathname === "/") {
+			url.pathname = `/${encodeURIComponent(profile.vhost)}`;
+		}
+		const username =
+			secret.amqpUsername === undefined
+				? profile.username
+				: decodeURIComponent(secret.amqpUsername);
+		const password =
+			secret.amqpPassword === undefined
+				? secret.password
+				: decodeURIComponent(secret.amqpPassword);
+		const connection = await connect(url.toString(), {
+			credentials: credentials.plain(username, password),
 			timeout: profile.timeoutMs,
-			servername: new URL(profile.amqpUrl).hostname,
+			servername: url.hostname,
 			rejectUnauthorized: profile.rejectUnauthorized,
-			vhost: profile.vhost,
 		});
 		await connection.close();
 		return {

@@ -36,7 +36,9 @@ The extension contributes these settings:
 - `amqp-manager.requestTimeoutMs`
 - `amqp-manager.confirmDestructiveActions`
 
-Connections, including passwords, are stored in the workspace `settings.json` file. Selecting an active connection refreshes the dependent resource views.
+Only connection profiles are stored in workspace settings. Passwords (including credentials in AMQP URL user info) are stored per workspace in VS Code SecretStorage. The Management API uses the separate username and password fields; its URL is stored without user info. When you open a shared or cloned workspace without its local secrets, use **Edit Connection** to enter the password.
+
+Opening a workspace in v0.0.2 or later migrates the legacy credentials before removing them from the current workspace settings file. This does not erase past commits, other copies, or separately configured user settings. If settings containing credentials were committed or shared, rotate those credentials. Selecting an active connection refreshes the dependent resource views.
 
 ## Trademark Notice
 

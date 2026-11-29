@@ -7,7 +7,10 @@ import type {
 	SavedConnectionProfile,
 } from "./types/connection";
 
-function normalizeUrl(rawUrl: string, label: string): string {
+export function splitConnectionUrl(
+	rawUrl: string,
+	label: string,
+): { url: string; username?: string; password?: string } {
 	let parsed: URL;
 	try {
 		parsed = new URL(rawUrl.trim());
@@ -19,8 +22,12 @@ function normalizeUrl(rawUrl: string, label: string): string {
 		throw new ValidationError(`${label} must include protocol and host.`);
 	}
 
+	const username = parsed.username || undefined;
+	const password = parsed.password || undefined;
+	parsed.username = "";
+	parsed.password = "";
 	parsed.pathname = parsed.pathname.replace(/\/$/, "");
-	return parsed.toString().replace(/\/$/, "");
+	return { url: parsed.toString().replace(/\/$/, ""), username, password };
 }
 
 export function validateConnectionProfileDraft(
@@ -52,8 +59,9 @@ export function validateConnectionProfileDraft(
 		name: draft.name.trim(),
 		username: draft.username.trim(),
 		vhost: draft.vhost.trim(),
-		managementUrl: normalizeUrl(draft.managementUrl, "Management URL"),
-		amqpUrl: normalizeUrl(draft.amqpUrl, "AMQP URL"),
+		managementUrl: splitConnectionUrl(draft.managementUrl, "Management URL")
+			.url,
+		amqpUrl: splitConnectionUrl(draft.amqpUrl, "AMQP URL").url,
 		timeoutMs,
 	};
 }

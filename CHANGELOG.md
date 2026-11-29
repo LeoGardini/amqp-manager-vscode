@@ -6,6 +6,11 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ## [Unreleased]
 
+## [0.0.2] - 2026-11-29
+
+- Keep RabbitMQ passwords and AMQP URL credentials in VS Code SecretStorage, not workspace settings.
+- Migrate legacy workspace credentials and allow editing shared profiles that do not have a local password.
+
 ## [0.0.1] - 2026-03-09
 
 - Initial release
