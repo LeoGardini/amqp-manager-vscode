@@ -10,9 +10,16 @@ async function main(): Promise<void> {
 		const extensionDevelopmentPath = path.resolve(__dirname, "../../../");
 		const extensionTestsPath = path.resolve(__dirname, "./suite/index");
 		await runTests({
+			version: process.env.VSCODE_TEST_VERSION || "stable",
 			extensionDevelopmentPath,
 			extensionTestsPath,
-			launchArgs: [workspace],
+			launchArgs: [
+				"--user-data-dir",
+				path.join(workspace, "user-data"),
+				"--extensions-dir",
+				path.join(workspace, "extensions"),
+				workspace,
+			],
 		});
 	} catch (error) {
 		console.error("Failed to run VS Code integration tests.", error);

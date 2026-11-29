@@ -4,7 +4,7 @@
 	"displayName": "AMQP Manager for VSCode",
 	"description": "Manage AMQP brokers, queues, exchanges, and bindings",
 	"version": "0.0.2",
-	"packageManager": "bun@1.3.10",
+	"packageManager": "bun@1.4.5",
 	"license": "MIT",
 	"icon": "resources/rabbit.png",
 	"galleryBanner": {
@@ -21,7 +21,7 @@
 	},
 	"engines": {
 		"vscode": "^1.90.0",
-		"bun": ">=1.3.10"
+		"bun": ">=1.4.5"
 	},
 	"categories": [
 		"Programming Languages",

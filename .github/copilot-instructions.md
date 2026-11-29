@@ -25,7 +25,7 @@ src/
 
 ## Build and Test
 
-**Package manager**: Bun (v1.3.10+). Never use npm/yarn.
+**Package manager**: Bun (v1.4.5+). Never use npm/yarn.
 
 | Task | Command |
 |------|---------|

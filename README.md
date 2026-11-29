@@ -25,7 +25,7 @@ This project is designed for brokers that expose a compatible HTTP management AP
 - A broker exposing a compatible HTTP management API.
 - One HTTP(S) URL for the Management API.
 - One `amqp://` or `amqps://` URL for the AMQP probe.
-- Bun `>= 1.3.10` for local development and packaging.
+- Bun `>= 1.4.5` for local development and packaging.
 
 ## Configuration
 
